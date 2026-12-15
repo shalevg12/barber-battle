@@ -31,4 +31,4 @@ function onRemoveAdsClick() { ads?.removeAds(); }
 
 ## אירוח
 
-כרגע המודול נמצא ברפו `barber-battle` תחת `barberCommon/`. המשחק `flappyBarber` טוען אותו לפי כתובת זו. בעתיד אפשר להעביר אותו לרפו נפרד ולהחליף את כתובת הסקריפט במשחקים.
+הקובץ בתיקייה הזו הוא עותק מקומי. שלושת המשחקים משתמשים בגרסה קבועה מתוך [barberCommon](https://github.com/shalevg12/barberCommon) דרך jsDelivr. עדכון העותק כאן לא ישנה את המשחקים. ראו את תגית הסקריפט ב־`index.html` לגרסה ולחתימת הקובץ.
