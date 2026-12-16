@@ -16,7 +16,39 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   
 /* Mobile battle stage and controls */
-body.game-mode .shell{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.shell{padding-top:env(safe-area-inset-top)}
+.profile-btn,.icon-btn{min-height:44px}
+.icon-btn{width:44px}
+.profile-btn{max-width:min(43vw,190px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.game-mode .shell{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
+body.game-mode .topbar{flex:none}
+body.game-mode #app{flex:1;display:flex;flex-direction:column;min-height:0}
+body.game-mode #app>*{flex:none}
+body.game-mode #app .fight-arena{flex:1;min-height:185px;display:flex;flex-direction:column}
+body.game-mode .stage-versus{flex:1;min-height:0}
+body.game-mode .actor-photo{flex:1;min-height:0}
+body.game-mode .actor-photo img{position:absolute;inset:0}
+body.game-mode .stage-msg{flex:none}
+body.game-mode .back{align-self:start;min-height:40px}
+body.game-mode .actor-photo .punch-arm{height:min(100%,150px)}
+@media(max-height:620px){
+  body.game-mode .actor-photo .punch-arm{height:96px}
+  body.game-mode .punch-arm::before{top:34px}
+  body.game-mode .actor-photo{overflow:hidden}
+}
+body.game-mode .actor-photo .punch-hand{font-size:clamp(48px,10dvh,78px)}
+@media(max-height:700px){
+  body.game-mode .match-heading{display:none}
+  body.game-mode .actor-name small{display:none}
+  body.game-mode .actor-photo .player-head{font-size:clamp(62px,16dvh,115px)}
+}
+@media(max-height:500px){
+  body.game-mode .topbar,body.game-mode .round-dots,body.game-mode .moves-title{display:none}
+  body.game-mode .back{position:absolute;z-index:1}
+  body.game-mode .actor-name{display:none}
+  body.game-mode .stage-msg{margin-top:4px;min-height:28px;padding:4px}
+  body.game-mode .actor-photo img{object-position:center 22%}
+}
 body.game-mode .topbar{height:57px}
 .home-hero{padding:8px 0 10px}.home-hero h1{font-size:clamp(26px,8vw,40px);margin:6px 0 4px}.home-hero .sub{max-width:330px}.hero-cta{margin:12px 0 6px}.fullscreen-duo{gap:0;margin-inline:-16px}.fullscreen-duo .fighter-card{border-radius:0;min-height:60dvh;aspect-ratio:auto;border-left-width:1px;border-right-width:1px}.fullscreen-duo .fighter-card:first-child{border-top-right-radius:24px;border-bottom-right-radius:24px}.fullscreen-duo .fighter-card:last-child{border-top-left-radius:24px;border-bottom-left-radius:24px}.fullscreen-duo .fighter-card img{object-position:center top}.fullscreen-duo .fighter-card .card-body{bottom:18px}.fullscreen-duo .fighter-card .card-body h3{font-size:42px}.fullscreen-duo .fighter-card .card-body p{font-size:15px}.barber-rule,.section-label{display:none}
 body.game-mode .tiny-footer{display:none}
@@ -24,7 +56,6 @@ body.game-mode .back{margin-top:3px;padding:4px 0;font-size:12px}
 body.game-mode .match-heading .eyebrow{display:none}
 body.game-mode .match-heading h2{font-size:20px;margin:0 0 2px}
 body.game-mode .match-heading p{display:none}
-body.game-mode .versusbar{display:none}
 body.game-mode .scoreline{margin:7px 0 7px;gap:13px}
 body.game-mode .score{font-size:35px}
 body.game-mode .round-dots{gap:7px;margin-bottom:8px}
@@ -32,7 +63,7 @@ body.game-mode .arena.fight-arena{margin-top:6px!important;padding:10px 10px 12p
 .fight-arena .fight-caption{font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.4px;margin-bottom:6px}
 .fight-arena .stage-versus{display:grid;grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);align-items:stretch;gap:0;direction:ltr;margin-inline:-10px}
 .fight-arena .actor{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px}
-.fight-arena .actor-photo{height:min(58dvh,520px);width:100%;max-width:none;aspect-ratio:auto;position:relative;border-radius:0;border:2px solid #ffffff2d;background:linear-gradient(160deg,#353d53,#131825);box-shadow:0 7px 22px #0007;isolation:isolate}
+.fight-arena .actor-photo{width:100%;max-width:none;aspect-ratio:auto;position:relative;border-radius:0;border:2px solid #ffffff2d;background:linear-gradient(160deg,#353d53,#131825);box-shadow:0 7px 22px #0007;isolation:isolate}
 .fight-arena .actor.player .actor-photo{border-color:#83bcff88;background:radial-gradient(circle at center 38%,#426b93,#172337 72%)}
 .fight-arena .actor.barber .actor-photo{border-color:#ff988388;background:#25171c}.fight-arena .actor.player .actor-photo{border-top-right-radius:24px;border-bottom-right-radius:24px}.fight-arena .actor.barber .actor-photo{border-top-left-radius:24px;border-bottom-left-radius:24px}
 .fight-arena .actor-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:inherit;pointer-events:none}
@@ -53,7 +84,7 @@ body.game-mode .arena.fight-arena{margin-top:6px!important;padding:10px 10px 12p
 .fight-arena .stage-msg.win{color:#b1ffd8;background:#287b5830;border-color:#4dcd8d66}
 .fight-arena .stage-msg.lose{color:#ffd1c4;background:#8e302a36;border-color:#eb695b66}
 .fight-arena .stage-msg.tie{color:#ffe2a9;background:#9b7c2730;border-color:#f5c97466}
-.move-dock{position:fixed;z-index:25;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e8bf7757;background:linear-gradient(180deg,#1f2636f5,#0d121eff 25%);box-shadow:0 -14px 36px #000a;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.move-dock{margin:8px calc(50% - 50vw) 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e8bf7757;background:linear-gradient(180deg,#1f2636f5,#0d121eff 25%);box-shadow:0 -14px 36px #000a;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .move-dock .dock-content{max-width:520px;margin:auto}
 .move-dock .moves-title{margin:0 0 7px;font-size:13px;text-align:center;color:#f2d9a4}
 .move-dock .move-grid{gap:8px}
@@ -61,15 +92,40 @@ body.game-mode .arena.fight-arena{margin-top:6px!important;padding:10px 10px 12p
 .move-dock .move-btn .emoji{font-size:33px;line-height:1.1}
 .move-dock .move-btn .name{font-size:13px}
 .move-dock .move-btn:disabled{opacity:.55}
-body.game-mode .tip{display:none}
 @keyframes barberThrow{0%,100%{transform:rotate(-11deg) translateY(0)}45%{transform:rotate(22deg) translateY(-25px)}70%{transform:rotate(3deg) translateY(-9px)}}
 @keyframes barberReveal{0%{transform:rotate(-10deg) scale(.55);opacity:.55}65%{transform:rotate(5deg) scale(1.2)}100%{transform:rotate(-10deg) scale(1);opacity:1}}
 @keyframes barberBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}}
 @keyframes barberVictory{0%{transform:scale(.95)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
-@media(max-height:740px){.fight-arena .actor-photo{height:min(50dvh,430px)}body.game-mode .match-heading h2{font-size:18px}body.game-mode .arena.fight-arena{padding:8px 9px 10px}.fight-arena .stage-msg{min-height:35px;margin-top:8px}}
-@media(max-height:620px){.fight-arena .actor-photo{height:min(43dvh,330px)}.fight-arena .punch-arm{transform:scale(.82) rotate(-11deg);transform-origin:bottom right}.move-dock .move-btn{min-height:61px}.move-dock .move-btn .emoji{font-size:27px}}
+@media(max-height:740px){body.game-mode .match-heading h2{font-size:18px}body.game-mode .arena.fight-arena{padding:8px 9px 10px}.fight-arena .stage-msg{min-height:35px;margin-top:8px}}
+@media(max-height:620px){.fight-arena .punch-arm{transform:scale(.82) rotate(-11deg);transform-origin:bottom right}.move-dock .move-btn{min-height:61px}.move-dock .move-btn .emoji{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.fight-arena .punch-arm,.fight-arena .punch-hand,.fight-arena .actor-photo img{animation:none!important}}
 
+.portal-link{display:flex;justify-content:center;align-items:center;gap:5px;min-height:44px;color:#ffe2a9;font-size:14px;font-weight:800;text-decoration:none}
+.portal-link:focus-visible{outline:3px solid #ffe2a9;outline-offset:-3px;border-radius:12px}
+.portal-link:active{opacity:.75}
+@media(max-width:350px){
+  .fullscreen-duo{margin-inline:-11px}
+  .brand-icon{display:none}
+  .brand-txt small{letter-spacing:.8px}
+  .head-actions{gap:4px}
+}
+@media(max-height:850px){
+  .result-screen{padding-top:6px}
+  .result-screen h2{font-size:32px;margin:6px 0}
+  .result-screen .final-text{font-size:15px;margin:6px auto;line-height:1.45}
+  .final-card{margin:10px auto;padding:10px}
+  .trophy{font-size:48px}
+  .results-actions{gap:7px}
+  .results-actions .cta{min-height:48px}
+}
+@media(max-height:680px){
+  .topbar{height:56px}
+  .back{margin-top:2px;min-height:44px}
+  .trophy{font-size:34px}
+  .result-screen h2{font-size:26px}
+  .final-score{font-size:32px}
+  .results-actions .secondary{min-height:44px;padding:6px}
+}
 </style>
 </head>
 <body>
@@ -83,7 +139,8 @@ body.game-mode .tip{display:none}
 </div>
 <div id="modalRoot"></div>
 <div id="toastRoot"></div>
-<script src="https://cdn.jsdelivr.net/gh/shalevg12/barberCommon@main/ads.js"></script>
+<script async src="https://cdn.jsdelivr.net/gh/shalevg12/barberCommon@91e28440a8acc0c526b64208a8fea16a2f8109fe/ads.js"
+        integrity="sha384-eiyRx8BI+00oqW2RvSx7MB/k/ulT1WidXcgFx9R71l9opmCZyKd3GJE5K5TWO8GZ" crossorigin="anonymous"></script>
 <script>
 (() => {
 'use strict';
@@ -96,11 +153,56 @@ let db=load();let page='home',selected=db.selected||'koko',match=null,revealing=
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'&&Array.isArray(v.accounts))return v;}catch{}return {accounts:[],active:null,selected:'koko',guests:0};}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch{}}
 function me(){return db.accounts.find(x=>x.phone===db.active)||null;}
-const barberAds=window.BarberCommonAds?.create({gameId:'barberBattle',deathsPerAd:2,durationSeconds:15,playerId:()=>me()?'account:'+me().phone:'guest'});
+// The optional CDN script can finish after the game has started.
+const adSelector='.bc-ad-cover,.bc-ad-gift';
+let returnFocus;
+function syncAdFocus(){
+  const overlays=[...document.querySelectorAll(adSelector)];
+  const active=overlays[overlays.length-1];
+  if(!active&&!returnFocus)return;
+  if(active && !returnFocus) returnFocus=document.activeElement;
+  for(const screen of document.querySelectorAll('.shell,#modalRoot')) screen.inert=!!active;
+  for(const overlay of overlays) overlay.inert=overlay!==active;
+  if(active){
+    if(!active.contains(document.activeElement)){
+      const panel=active.querySelector('[role=dialog]')||active;
+      panel.tabIndex=-1;
+      panel.focus({preventScroll:true});
+    }
+  }else{
+    returnFocus?.focus({preventScroll:true});
+    returnFocus=null;
+  }
+}
+new MutationObserver(syncAdFocus).observe(document.body,{childList:true});
+let adsClient;
+function getAds(){
+  return adsClient ??= window.BarberCommonAds?.create({gameId:'barberBattle',deathsPerAd:2,durationSeconds:15,playerId:()=>me()?'account:'+me().phone:'guest'});
+}
 function safe(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(msg){const root=$('toastRoot');root.innerHTML='<div class="toast" role="status">'+safe(msg)+'</div>';clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>root.innerHTML='',2400);}
 function updateBar(){const user=me();$('profileBtn').textContent=user?'👤 '+user.name:'👤 אורח / התחברות';}
-function view(name){page=name;document.body.classList.toggle('game-mode',name==='game');updateBar();const app=$('app');if(name==='home')app.innerHTML=homeHtml();if(name==='game'){app.innerHTML=gameHtml();enhanceGame();}if(name==='end')app.innerHTML=endHtml();if(name==='leaders')app.innerHTML=leadersHtml();wire();window.scrollTo({top:0,behavior:'instant'});}
+let revealTimer,endTimer;
+function leaveMatch(){
+  clearTimeout(revealTimer);
+  clearTimeout(endTimer);
+  match=null;
+  revealing=false;
+}
+function view(name){
+  if(page==='game' && name!=='game' && name!=='end') leaveMatch();
+  page=name;
+  document.body.classList.toggle('game-mode',name==='game');
+  $('profileBtn').disabled=name==='game'&&(revealing||match.finished);
+  updateBar();
+  const app=$('app');
+  if(name==='home')app.innerHTML=homeHtml();
+  if(name==='game')app.innerHTML=gameHtml();
+  if(name==='end')app.innerHTML=endHtml();
+  if(name==='leaders')app.innerHTML=leadersHtml();
+  wire();
+  window.scrollTo({top:0,behavior:'instant'});
+}
 function homeHtml(){const user=me();return `
   <section class="intro home-hero"><div class="eyebrow"><span class="logo-scissor">✂</span> משחק ההמתנה של המספרה <span class="logo-scissor">✂</span></div><h1>בחרו: <span>אבי או קוקו</span></h1><p class="sub">קודם בוחרים את הספר שלכם — ואז מתחילים באבן־נייר־ומספריים.</p><button class="cta hero-cta" id="startBtn"><span class="arrow">⚡</span> יאללה למשחק <span class="arrow">❯</span></button></section>
   <div class="duo fullscreen-duo" role="group" aria-label="בחירת יריב">
@@ -108,56 +210,88 @@ function homeHtml(){const user=me();return `
   </div>
   <p class="undercta">${user?'משחקים בתור '+safe(user.name)+' · הניצחונות שלך נשמרים':'לא צריך להירשם · אפשר להתחיל כאורח מיד'}</p>
   <div class="features"><div class="feature"><div class="icon">✊</div><b>אבן־נייר־ומספריים</b><span>החוקים של פעם</span></div><div class="feature"><div class="icon">🔥</div><b>הראשון ל־3</b><span>לוקח את הקרב</span></div><div class="feature"><div class="icon">🏆</div><b>ניקוד וזכיות</b><span>לשחקני המכשיר</span></div></div>
-  <div class="secondary-row"><button class="secondary" id="leaderHome">🏆 טבלת מובילים</button><button class="secondary" id="authHome">${user?'👤 החשבון שלי':'👤 הרשמה מהירה'}</button></div><button class="secondary" id="removeAdsHome" style="width:100%;margin-top:10px">🎁 הסר פרסומות</button>`;}
+  <a class="portal-link" href="https://shalevg12.github.io/barberPortal/">🏠 לכל המשחקים</a><div class="secondary-row"><button class="secondary" id="leaderHome">🏆 טבלת מובילים</button><button class="secondary" id="authHome">${user?'👤 החשבון שלי':'👤 הרשמה מהירה'}</button></div><button class="secondary" id="removeAdsHome" style="width:100%;margin-top:10px">🎁 הסר פרסומות</button>`;}
 function initializeMatch(){match={opponent:selected,you:0,them:0,rounds:[],yourMove:null,theirMove:null,result:null,finished:false,winner:null};revealing=false;view('game');}
 function roundText(){if(!match.rounds.length)return 'בוא נראה ממה אתה עשוי!';if(match.result==='win')return ['מספריים בידיים, ניצחון בכיס! ✂️','וואו, מהלך של אלוף!','השארת אותו בלי מילים!'][Math.floor(Math.random()*3)];if(match.result==='lose')return ['אאוץ׳, הספר גזר אותך!','הפעם הוא הקדים אותך ✂️','יאללה, מחזירים מלחמה!'][Math.floor(Math.random()*3)];return 'תיקו! גם אתם חושבים אותו דבר 🤝';}
-function gameHtml(){if(!match)return '';const opp=PEOPLE[match.opponent],r=match.rounds.length;return `
-  <button class="back" id="homeBack">❮ חזרה לבחירת ספר</button>
-  <div class="match-heading"><div class="eyebrow">✂ קרב המספריים ✂</div><h2>אתם נגד ${opp.name}</h2><p>בחרו אבן, נייר או מספריים — ותנו לו פייט</p></div>
-  <div class="versusbar"><div class="competitor"><div class="headframe"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:37px">😎</span></div><b>אתם</b><small>המתמודד/ת</small></div><span class="vs">VS</span><div class="competitor"><div class="headframe opp"><img src="${opp.face}" alt="הפנים של ${opp.name}"></div><b>${opp.name}</b><small>${opp.role}</small></div></div>
-  <div class="scoreline" aria-label="תוצאה: אתם ${match.you}, ${opp.name} ${match.them}"><strong class="score" style="color:#80c5ee">${match.you}</strong><span class="separator">—</span><strong class="score" style="color:#ff998b">${match.them}</strong></div>
-  <div class="round-dots" aria-label="תוצאות סיבובים">${Array.from({length:Math.max(5,r)},(_,i)=>`<span class="rdot ${match.rounds[i]||''}"></span>`).join('')}</div>
-  <section class="arena" style="margin-top:20px"><div class="round-kicker">סיבוב ${r+1}</div><h3>${r===0?'מוכנים לקרב?':'הקרב מתחמם...'}</h3>
-    <div class="choices-display"><div class="choice-big you ${match.yourMove?'reveal':''}" aria-label="הבחירה שלך">${match.yourMove?MOVES[match.yourMove].emoji:'❔'}</div><span class="middle-zap">⚡</span><div class="choice-big them ${match.theirMove?'reveal':''}" aria-label="בחירת היריב">${match.theirMove?MOVES[match.theirMove].emoji:'❔'}</div></div>
-    <div class="pick-labels"><span>אתם</span><span></span><span>${opp.name}</span></div>
-    <div class="result-box ${match.result==='win'?'win':match.result==='lose'?'lose':match.result==='tie'?'tie':''}" id="roundMessage" role="status">${match.result?roundText():'בוחרים תנועה למטה — ומגלים מי ניצח'}</div></section>
-  <p class="moves-title">${r>0?'סיבוב הבא — מה שולפים?':'בחרו תנועה כדי להתחיל 👇'}</p>
-  <div class="move-grid">${Object.entries(MOVES).map(([id,v])=>`<button class="move-btn" data-move="${id}" ${revealing?'disabled':''} aria-label="בחר ${v.name}"><span class="emoji">${v.emoji}</span><span class="name">${v.name}</span></button>`).join('')}</div>
-  <p class="tip">אבן שוברת מספריים · מספריים גוזרות נייר · נייר עוטף אבן</p>`;}
-
-function enhanceGame(){
-  if(!match)return;
-  const opp=PEOPLE[match.opponent],arena=document.querySelector('.arena');
-  if(!arena)return;
-  const r=match.rounds.length;
+function gameHtml(){
+  const opp=PEOPLE[match.opponent],r=match.rounds.length;
   const enemyHand=match.theirMove?MOVES[match.theirMove].emoji:'✊';
   const ownHand=match.yourMove?MOVES[match.yourMove].emoji:'✊';
   const state=revealing?'throwing':match.theirMove?'revealed':'';
   const message=revealing?'✊ אבן… נייר… מספריים!':match.result?roundText():'בחרו תנועה — ותראו את '+opp.name+' מגיב!';
-  arena.classList.add('fight-arena');
-  arena.innerHTML=`<div class="fight-caption">⚡ סיבוב ${r+1} · הראשון ל־3 ניצחונות</div>
+  const prompt=revealing?'היריב שולף...':r>0?'מה בוחרים עכשיו?':'בחרו את המהלך שלכם';
+  return `
+  <button class="back" id="homeBack">❮ חזרה לבחירת ספר</button>
+  <div class="match-heading"><div class="eyebrow">✂ קרב המספריים ✂</div><h2>אתם נגד ${opp.name}</h2><p>בחרו אבן, נייר או מספריים — ותנו לו פייט</p></div>
+  <div class="scoreline" aria-label="תוצאה: אתם ${match.you}, ${opp.name} ${match.them}"><strong class="score" style="color:#80c5ee">${match.you}</strong><span class="separator">—</span><strong class="score" style="color:#ff998b">${match.them}</strong></div>
+  <div class="round-dots" aria-label="תוצאות סיבובים">${Array.from({length:Math.max(5,r)},(_,i)=>`<span class="rdot ${match.rounds[i]||''}"></span>`).join('')}</div>
+  <section class="arena fight-arena">
+  <div class="fight-caption">⚡ סיבוב ${match.theirMove?r:r+1} · הראשון ל־3 ניצחונות</div>
   <div class="stage-versus">
     <div class="actor player"><div class="actor-photo"><div class="player-head">😎</div><div class="punch-arm ${match.yourMove?'revealed':''}"><span class="punch-hand">${ownHand}</span></div></div><div class="actor-name">אתם<small>המתמודד/ת</small></div></div>
     <div class="stage-flash">VS</div>
     <div class="actor barber ${state}"><div class="actor-photo"><img src="${opp.image}" alt="${opp.name} מציג אבן נייר או מספריים"><div class="punch-arm ${state}"><span class="punch-hand">${enemyHand}</span></div></div><div class="actor-name">${opp.name}<small>${opp.role}</small></div></div>
-  </div><div class="stage-msg ${match.result||''}" id="roundMessage" role="status" aria-live="polite">${message}</div>`;
-  const title=document.querySelector('.moves-title'),moves=document.querySelector('.move-grid');
-  if(title&&moves){const dock=document.createElement('div');dock.className='move-dock';dock.innerHTML='<div class="dock-content"></div>';const inner=dock.firstElementChild;title.textContent=revealing?'היריב שולף...':r>0?'מה בוחרים עכשיו?':'בחרו את המהלך שלכם';inner.append(title,moves);document.getElementById('app').append(dock);}
+  </div><div class="stage-msg ${match.result||''}" id="roundMessage" role="status" aria-live="polite">${message}</div>
+  </section>
+  <div class="move-dock"><div class="dock-content">
+    <p class="moves-title">${prompt}</p>
+    <div class="move-grid">${Object.entries(MOVES).map(([id,v])=>`<button class="move-btn" data-move="${id}" ${revealing||match.finished?'disabled':''} aria-label="בחר ${v.name}"><span class="emoji">${v.emoji}</span><span class="name">${v.name}</span></button>`).join('')}</div>
+  </div></div>`;
 }
-
 function randomChoice(){const keys=Object.keys(MOVES);if(window.crypto?.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);return keys[a[0]%3];}return keys[Math.floor(Math.random()*3)];}
-function play(move){if(!match||match.finished||revealing||!MOVES[move])return;revealing=true;match.yourMove=move;match.theirMove=null;match.result=null;view('game');const current=match;setTimeout(()=>{if(match!==current)return;const theirs=randomChoice();match.theirMove=theirs;const outcome=move===theirs?'tie':beats[move]===theirs?'win':'lose';match.result=outcome;match.rounds.push(outcome==='lose'?'loss':outcome);if(outcome==='win')match.you++;if(outcome==='lose')match.them++;if(match.you>=3||match.them>=3){match.finished=true;match.winner=match.you>=3?'you':'them';recordGame();}revealing=false;view('game');if(match.finished){document.querySelectorAll('[data-move]').forEach(el=>el.disabled=true);setTimeout(()=>{if(match===current){view('end');if(match.winner==='them')barberAds?.recordGameOver();}},1550);} },1400);}
+function play(move){
+  if(!match||match.finished||revealing||!MOVES[move])return;
+  revealing=true;
+  match.yourMove=move;
+  match.theirMove=null;
+  match.result=null;
+  view('game');
+  const current=match;
+  revealTimer=setTimeout(()=>{
+    if(match!==current)return;
+    const theirs=randomChoice();
+    match.theirMove=theirs;
+    const outcome=move===theirs?'tie':beats[move]===theirs?'win':'lose';
+    match.result=outcome;
+    match.rounds.push(outcome==='lose'?'loss':outcome);
+    if(outcome==='win')match.you++;
+    if(outcome==='lose')match.them++;
+    if(match.you>=3||match.them>=3){
+      match.finished=true;
+      match.winner=match.you>=3?'you':'them';
+      recordGame();
+    }
+    revealing=false;
+    view('game');
+    if(!match.finished){
+      document.querySelector('[data-move="'+move+'"]')?.focus({preventScroll:true});
+      return;
+    }
+    endTimer=setTimeout(()=>{
+      if(match!==current)return;
+      view('end');
+      $('rematch').focus({preventScroll:true});
+      if(match.winner==='them')getAds()?.recordGameOver();
+    },1550);
+  },1400);
+}
 function recordGame(){if(!match||!match.finished)return;const user=me();if(user){user.played=(user.played||0)+1;user.wins=(user.wins||0)+(match.winner==='you'?1:0);user.losses=(user.losses||0)+(match.winner==='them'?1:0);user.lastPlayed=new Date().toISOString();}else{db.guests=(db.guests||0)+1;}persist();}
-function endHtml(){if(!match)return '';const success=match.winner==='you',opp=PEOPLE[match.opponent];return `<button class="back" id="homeBack">❮ עמוד הבית</button><section class="result-screen"><div class="trophy">${success?'🏆':'💈'}</div><div class="eyebrow">הקרב הוכרע</div><h2>${success?'איזה אלופים!':'הפעם '+opp.name+' ניצח!'}</h2><p class="final-text">${success?'השארתם את '+opp.name+' בלי מספריים. עכשיו נשאר רק להסתפר!':'לא נורא, אפילו הספר הכי טוב לפעמים מפספס. רוצים סיבוב חוזר?'}</p><div class="final-card"><div class="final-score">${match.you} : ${match.them}<small>אתם מול ${opp.name}</small></div><div style="margin-top:9px;color:var(--muted);font-size:13px">${match.rounds.length} סיבובים · ${match.rounds.filter(x=>x==='tie').length} תיקו</div></div><div class="results-actions"><button class="cta" id="rematch">⚡ עוד קרב מול ${opp.name}</button><button class="secondary" id="switchRival">🔁 לבחור ספר אחר</button><button class="secondary" id="toLeaderboard">🏆 טבלת הניצחונות</button><button class="secondary" id="removeAdsEnd">🎁 הסר פרסומות</button></div>${me()?'':'<p class="note" style="margin:22px auto">משחקים כאורחים? אפשר להירשם בכמה שניות כדי לשמור את הניצחונות במכשיר.</p><button class="secondary" id="authAfter">👤 הרשמה מהירה</button>'}</section>`;}
-function leadersHtml(){const players=db.accounts.slice().sort((a,b)=>(b.wins||0)-(a.wins||0)||((a.name||'').localeCompare(b.name||'','he')));return `<button class="back" id="homeBack">❮ חזרה למשחק</button><div class="leader-top"><div class="medal">🏆</div><div class="eyebrow">HALL OF FAME</div><h2>טבלת המובילים</h2><p>מי הלקוח ששולט באבן־נייר־ומספריים?</p></div><div class="leader-list">${players.length?players.map((p,i)=>`<div class="leader-row"><div class="place">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</div><div class="person"><b>${safe(p.name)}</b><small>${p.played||0} משחקים · ${p.losses||0} הפסדים</small></div><div class="wins">${p.wins||0} <small style="font-size:11px;color:#a1d4b6">נצ׳</small></div></div>`).join(''):'<div class="empty">עדיין אין כאן מתחרים 🥹<div style="font-size:12px;margin-top:9px">הירשמו, שחקו, ותהיו הראשונים בטבלה!</div></div>'}</div><p class="notice">גרסת ההדגמה שומרת את השמות והניקוד במכשיר הזה בלבד. אחרי חיבור למסד נתונים אפשר להפוך את הטבלה למשותפת לכל לקוחות המספרה.</p>`;}
-function wire(){document.querySelectorAll('[data-select]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.select;db.selected=selected;persist();view('home');}));$('startBtn')?.addEventListener('click',initializeMatch);document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.move)));$('homeBack')?.addEventListener('click',()=>view('home'));$('rematch')?.addEventListener('click',initializeMatch);$('switchRival')?.addEventListener('click',()=>view('home'));['leaderHome','toLeaderboard'].forEach(id=>$(id)?.addEventListener('click',()=>view('leaders')));['authHome','authAfter'].forEach(id=>$(id)?.addEventListener('click',()=>showAuth()));['removeAdsHome','removeAdsEnd'].forEach(id=>$(id)?.addEventListener('click',()=>{if(barberAds)barberAds.removeAds();else alert('אין חיבור למנגנון הפרסומות. העיקר הבריאות והתסרוקת! ✂️');}));}
+function endHtml(){if(!match)return '';const success=match.winner==='you',opp=PEOPLE[match.opponent];return `<button class="back" id="homeBack">❮ עמוד הבית</button><section class="result-screen"><div class="trophy">${success?'🏆':'💈'}</div><div class="eyebrow">הקרב הוכרע</div><h2>${success?'איזה אלופים!':'הפעם '+opp.name+' ניצח!'}</h2><p class="final-text">${success?'השארתם את '+opp.name+' בלי מספריים. עכשיו נשאר רק להסתפר!':'לא נורא, אפילו הספר הכי טוב לפעמים מפספס. רוצים סיבוב חוזר?'}</p><div class="final-card"><div class="final-score"><bdi dir="ltr">${match.you} : ${match.them}</bdi><small>אתם מול ${opp.name}</small></div><div style="margin-top:9px;color:var(--muted);font-size:13px">${match.rounds.length} סיבובים · ${match.rounds.filter(x=>x==='tie').length} תיקו</div></div><div class="results-actions"><button class="cta" id="rematch">⚡ עוד קרב מול ${opp.name}</button><button class="secondary" id="switchRival">🔁 לבחור ספר אחר</button><button class="secondary" id="toLeaderboard">🏆 טבלת הניצחונות</button><button class="secondary" id="removeAdsEnd">🎁 הסר פרסומות</button></div><a class="portal-link" href="https://shalevg12.github.io/barberPortal/">🏠 לכל המשחקים</a>${me()?'':'<p class="note" style="margin:22px auto">משחקים כאורחים? אפשר להירשם בכמה שניות כדי לשמור את הניצחונות במכשיר.</p><button class="secondary" id="authAfter">👤 הרשמה מהירה</button>'}</section>`;}
+function leadersHtml(){const players=db.accounts.slice().sort((a,b)=>(b.wins||0)-(a.wins||0)||((a.name||'').localeCompare(b.name||'','he')));return `<button class="back" id="homeBack">❮ חזרה למשחק</button><div class="leader-top"><div class="medal">🏆</div><div class="eyebrow">HALL OF FAME</div><h2>טבלת המובילים</h2><p>מי הלקוח ששולט באבן־נייר־ומספריים?</p></div><div class="leader-list">${players.length?players.map((p,i)=>`<div class="leader-row"><div class="place">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</div><div class="person"><b>${safe(p.name)}</b><small>${safe(p.played||0)} משחקים · ${safe(p.losses||0)} הפסדים</small></div><div class="wins">${safe(p.wins||0)} <small style="font-size:11px;color:#a1d4b6">נצ׳</small></div></div>`).join(''):'<div class="empty">עדיין אין כאן מתחרים 🥹<div style="font-size:12px;margin-top:9px">הירשמו, שחקו, ותהיו הראשונים בטבלה!</div></div>'}</div><p class="notice">גרסת ההדגמה שומרת את השמות והניקוד במכשיר הזה בלבד. אחרי חיבור למסד נתונים אפשר להפוך את הטבלה למשותפת לכל לקוחות המספרה.</p>`;}
+function wire(){document.querySelectorAll('[data-select]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.select;db.selected=selected;persist();view('home');}));$('startBtn')?.addEventListener('click',initializeMatch);document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.move)));$('homeBack')?.addEventListener('click',()=>view('home'));$('rematch')?.addEventListener('click',initializeMatch);$('switchRival')?.addEventListener('click',()=>view('home'));['leaderHome','toLeaderboard'].forEach(id=>$(id)?.addEventListener('click',()=>view('leaders')));['authHome','authAfter'].forEach(id=>$(id)?.addEventListener('click',()=>showAuth()));['removeAdsHome','removeAdsEnd'].forEach(id=>$(id)?.addEventListener('click',()=>{if(getAds())getAds().removeAds();else alert('אין חיבור למנגנון הפרסומות. העיקר הבריאות והתסרוקת! ✂️');}));}
 function normalizePhone(s){let n=String(s||'').trim().replace(/[\s()\-]/g,'');if(n.startsWith('+972'))n='0'+n.slice(4);if(n.startsWith('972'))n='0'+n.slice(3);return n;}
-function showAuth(tab='register'){authTab=tab;renderAuth();}
-function closeAuth(){$('modalRoot').innerHTML='';}
-function renderAuth(){const user=me();$('modalRoot').innerHTML=`<div class="modal-wrap" id="modalOverlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" id="closeModal" aria-label="סגירה">×</button><div class="eyebrow" style="justify-content:flex-start">✂ הצטרפו למספרה</div><h2 id="authTitle">${user?'הפרופיל שלי':authTab==='register'?'הרשמה בלי כאב ראש':'טוב שחזרת!'}</h2><p>${user?'אתם משחקים בתור '+safe(user.name):'שם וטלפון, זה הכול. אין סיסמה, אין הודעת SMS.'}</p>${user?`<div class="panel"><b>${safe(user.name)}</b><p style="margin-bottom:0">${safe(user.phone)} · ${user.wins||0} ניצחונות מתוך ${user.played||0} משחקים</p></div><button class="secondary" id="logoutBtn">יציאה מהחשבון</button>`:`<div class="tabs"><button class="tab ${authTab==='register'?'active':''}" data-tab="register">הרשמה מהירה</button><button class="tab ${authTab==='login'?'active':''}" data-tab="login">כניסה</button></div><form id="authForm" novalidate>${authTab==='register'?'<div class="field"><label for="nameField">איך קוראים לך?</label><input id="nameField" autocomplete="name" maxlength="32" placeholder="למשל, דניאל" required></div>':''}<div class="field"><label for="phoneField">מספר טלפון</label><input id="phoneField" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" dir="ltr" placeholder="050-1234567" required></div><p class="form-error" id="authError" role="alert"></p><button class="cta" type="submit">${authTab==='register'?'✦ נרשמים ומתחילים':'← כניסה למשחק'}</button></form>`}<div class="notice">🔒 לתשומת לבכם: זו הדגמה מקומית. אין אימות למספר הטלפון והפרטים נשמרים בדפדפן במכשיר הזה בלבד. אין להזין מספר שאינו שלכם.</div><button class="secondary" id="guestBtn">להמשיך בלי הרשמה</button></div></div>`;
- $('closeModal').addEventListener('click',closeAuth);$('modalOverlay').addEventListener('click',e=>{if(e.target.id==='modalOverlay')closeAuth();});$('guestBtn').addEventListener('click',closeAuth);$('logoutBtn')?.addEventListener('click',()=>{db.active=null;persist();closeAuth();view('home');toast('יצאת מהחשבון');});document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{authTab=b.dataset.tab;renderAuth();}));$('authForm')?.addEventListener('submit',submitAuth);$('phoneField')?.focus();}
+let authOpener;
+function showAuth(tab='register'){authOpener=document.activeElement;document.querySelector(".shell").inert=true;authTab=tab;renderAuth();}
+function closeAuth(){
+  if(!$('modalOverlay'))return;
+  $('modalRoot').innerHTML='';
+  document.querySelector('.shell').inert=!!document.querySelector(adSelector);
+  authOpener?.focus({preventScroll:true});
+}
+function renderAuth(){const user=me();$('modalRoot').innerHTML=`<div class="modal-wrap" id="modalOverlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" id="closeModal" aria-label="סגירה">×</button><div class="eyebrow" style="justify-content:flex-start">✂ הצטרפו למספרה</div><h2 id="authTitle">${user?'הפרופיל שלי':authTab==='register'?'הרשמה בלי כאב ראש':'טוב שחזרת!'}</h2><p>${user?'אתם משחקים בתור '+safe(user.name):'שם וטלפון, זה הכול. אין סיסמה, אין הודעת SMS.'}</p>${user?`<div class="panel"><b>${safe(user.name)}</b><p style="margin-bottom:0">${safe('••••••'+String(user.phone).slice(-4))} · ${safe(user.wins||0)} ניצחונות מתוך ${safe(user.played||0)} משחקים</p></div><button class="secondary" id="logoutBtn">יציאה מהחשבון</button>`:`<div class="tabs"><button class="tab ${authTab==='register'?'active':''}" data-tab="register">הרשמה מהירה</button><button class="tab ${authTab==='login'?'active':''}" data-tab="login">כניסה</button></div><form id="authForm" novalidate>${authTab==='register'?'<div class="field"><label for="nameField">איך קוראים לך?</label><input id="nameField" autocomplete="name" maxlength="32" placeholder="למשל, דניאל" required></div>':''}<div class="field"><label for="phoneField">מספר טלפון</label><input id="phoneField" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" dir="ltr" placeholder="050-1234567" required></div><p class="form-error" id="authError" role="alert"></p><button class="cta" type="submit">${authTab==='register'?'✦ נרשמים ומתחילים':'← כניסה למשחק'}</button></form>`}<div class="notice">🔒 לתשומת לבכם: זו הדגמה מקומית. אין אימות למספר הטלפון והפרטים נשמרים בדפדפן במכשיר הזה בלבד. אין להזין מספר שאינו שלכם.</div><button class="secondary" id="guestBtn">להמשיך בלי הרשמה</button></div></div>`;
+ $('closeModal').addEventListener('click',closeAuth);$('modalOverlay').addEventListener('click',e=>{if(e.target.id==='modalOverlay')closeAuth();});$('guestBtn').addEventListener('click',closeAuth);$('logoutBtn')?.addEventListener('click',()=>{db.active=null;persist();closeAuth();view('home');toast('יצאת מהחשבון');});document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{authTab=b.dataset.tab;renderAuth();}));$('authForm')?.addEventListener('submit',submitAuth);($('nameField')||$('phoneField')||$('closeModal')).focus();}
 function submitAuth(e){e.preventDefault();const phone=normalizePhone($('phoneField').value),error=$('authError');if(!/^0\d{8,9}$/.test(phone)){error.textContent='נא להזין מספר טלפון ישראלי תקין';return;}if(authTab==='login'){const account=db.accounts.find(a=>a.phone===phone);if(!account){error.textContent='לא מצאנו הרשמה עם המספר הזה במכשיר. אפשר להירשם בלחיצה על ״הרשמה מהירה״.';return;}db.active=phone;persist();closeAuth();view('home');toast('כיף שחזרת, '+account.name+'!');return;}const name=$('nameField').value.trim();if(name.length<2){error.textContent='נא להזין שם של לפחות שתי אותיות';return;}if(db.accounts.some(a=>a.phone===phone)){error.textContent='המספר הזה כבר רשום במכשיר. אפשר להיכנס בלשונית ״כניסה״.';return;}db.accounts.push({name,phone,wins:0,losses:0,played:0,createdAt:new Date().toISOString()});db.active=phone;persist();closeAuth();view('home');toast('ברוך הבא, '+name+'! 🎉');}
-$('profileBtn').addEventListener('click',()=>showAuth(me()?'login':'register'));$('leadersBtn').addEventListener('click',()=>view('leaders'));$('brand-link').addEventListener('click',e=>{e.preventDefault();view('home');});$('rulesLink').addEventListener('click',e=>{e.preventDefault();alert('אבן שוברת מספריים ✊\nמספריים גוזרות נייר ✌️\nנייר עוטף אבן ✋\n\nבחרו ספר לשחק נגדו. הראשון שמגיע ל־3 ניצחונות בסיבובים מנצח את המשחק. תיקו לא נותן נקודה.');});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth();});
+$('profileBtn').addEventListener('click',()=>showAuth(me()?'login':'register'));$('leadersBtn').addEventListener('click',()=>view('leaders'));$('brand-link').addEventListener('click',e=>{e.preventDefault();view('home');});$('rulesLink').addEventListener('click',e=>{e.preventDefault();alert('אבן שוברת מספריים ✊\nמספריים גוזרות נייר ✌️\nנייר עוטף אבן ✋\n\nבחרו ספר לשחק נגדו. הראשון שמגיע ל־3 ניצחונות בסיבובים מנצח את המשחק. תיקו לא נותן נקודה.');});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector(adSelector))closeAuth();});
 view('home');
 
 })();
