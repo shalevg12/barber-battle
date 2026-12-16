@@ -25,6 +25,10 @@ https://shalevg12.github.io/barber-battle/qr.html
 
 הקוד של שלט ה-QR נטען משירות api.qrserver.com שמקבל את כתובת האתר בלבד.
 
+## תצוגה ואנימציה
+
+יש לשמור את תיקיית `assets` לצד `index.html`. הקבצים `avi.png` ו־`koko.png` מכילים את תמונות הפנים המקוריות מתוך גרסת שלב 2. הקובץ `barbers.js` מחבר אותן לשכבות הלבוש ב־`costumes.svg`. הקובץ `showdown.js` מצייר את הקרב על קנבס. בחירת המהלך, ההכרעה, שמירת התוצאות ותזמון הפרסומות נשארים ב־`index.html`.
+
 ## בדיקות מובייל
 
 בדיקות מקומיות ב־Chromium עם Playwright ופרופיל זמני. הבדיקה אינה פונה לאתר החי. נדרש Python 3. אפשר להגדיר את המשתנה `CHROMIUM` לנתיב דפדפן קיים במקום התקנת Chromium.
@@ -34,3 +38,5 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/mobile.py
 ```
+
+להשוואה לשלב 2 מריצים `python tests/parity.py` עם היסטוריית Git הכוללת את `33d66f6`. הבדיקה מכסה את כל תשעת צירופי המהלכים, תזמון החשיפה, משחקים חוזרים וספירת הפסדים לפרסומת.

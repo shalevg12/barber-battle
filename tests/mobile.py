@@ -31,6 +31,8 @@ def local_only(route):
     url = route.request.url
     if url == "https://test.invalid/":
         route.fulfill(path=ROOT / "index.html")
+    elif url.startswith("https://test.invalid/assets/"):
+        route.fulfill(path=ROOT / "assets" / url.rsplit("/", 1)[1])
     else:
         route.abort()  # Simulate an unavailable ad CDN.
 
@@ -67,8 +69,13 @@ def exercise(page):
     page.locator("#profileBtn").tap()
     assert "0500000000" not in page.inner_text("#modalRoot")
     page.keyboard.press("Escape")
+    assert page.locator("[data-portrait]").count() == 2
+    check_layout(page, "#startBtn,.fighter")
+    page.tap("[data-select=koko]")
+    assert page.get_attribute("[data-select=koko]", "aria-pressed") == "true"
     page.tap("#startBtn")
     page.tap("[data-move=rock]")
+    assert page.locator(".move-btn:disabled").count() == 3
     page.tap("#homeBack")
     page.wait_for_timeout(1600)
     assert page.is_visible("#startBtn"), "Abandoned reveal restored the match"
@@ -76,13 +83,17 @@ def exercise(page):
     page.tap("[data-move=scissors]")
     page.wait_for_selector(".stage-msg.tie")
     assert page.locator(".score").all_text_contents() == ["0", "0"]
-    check_layout(page, ".stage-msg,.move-btn")
+    check_layout(page, ".stage-msg,.move-btn,#homeBack")
+    assert "תיקו" in page.inner_text(".caption")
     for move, result in [("paper", "lose"), ("rock", "win"), ("rock", "win"), ("rock", "win")]:
         page.tap(f"[data-move={move}]")
         page.wait_for_selector(f".stage-msg.{result}")
     page.wait_for_selector("#rematch")
     assert page.inner_text(".final-score bdi") == "3 : 1"
     assert page.locator(".portal-link").get_attribute("href") == PORTAL
+    assert page.locator(".result-screen [data-portrait=koko]").count() == 1
+    check_layout(page, "#rematch,#switchRival")
+    page.emulate_media(reduced_motion="reduce")
     page.tap("#rematch")
     assert page.locator(".score").all_text_contents() == ["0", "0"]
     for _ in range(3):
